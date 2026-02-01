@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Login from './pages/Login';
 import Home from './pages/Home';
 import Games from './pages/Games';
-import GameDetails from './pages/GameDetails';
+import DetallesJuego from './pages/GameDetails';
 
 function App() {
   return (
@@ -13,7 +13,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/home" element={<Home />} />
         <Route path="/games" element={<Games />} />
-        <Route path="/game/:id" element={<GameDetails />} />
+        <Route path="/game/:id" element={<DetallesJuego />} />
       </Routes>
     </Router>
   );

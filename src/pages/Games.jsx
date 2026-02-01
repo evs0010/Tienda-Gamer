@@ -1,43 +1,41 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { searchGames, getPopularGames } from '../services/api';
+import { buscarJuegos, obtenerJuegosPopulares } from '../services/api';
 import Header from '../components/Header';
-import GameCard from '../components/GameCard';
+import TarjetaJuego from '../components/GameCard';
 
 const Games = () => {
-    const [searchParams] = useSearchParams();
-    const query = searchParams.get('search');
-    const [games, setGames] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [page, setPage] = useState(1);
-
-    // Reset page when search query changes
-    useEffect(() => {
-        setPage(1);
-    }, [query]);
+    const [parametrosBusqueda] = useSearchParams();
+    const busqueda = parametrosBusqueda.get('search');
+    const [juegos, setJuegos] = useState([]);
+    const [cargando, setCargando] = useState(true);
+    const [pagina, setPagina] = useState(1);
 
     useEffect(() => {
-        const fetchGames = async () => {
-            setLoading(true);
+        setPagina(1);
+    }, [busqueda]);
+
+    useEffect(() => {
+        const obtenerJuegos = async () => {
+            setCargando(true);
             try {
-                const data = query
-                    ? await searchGames(query, page)
-                    : await getPopularGames(page); // Reuse for default list
+                const datos = busqueda
+                    ? await buscarJuegos(busqueda, pagina)
+                    : await obtenerJuegosPopulares(pagina);
 
-                if (data && data.results) {
-                    setGames(data.results);
+                if (datos && datos.results) {
+                    setJuegos(datos.results);
                 }
             } catch (error) {
                 console.error(error);
             } finally {
-                setLoading(false);
+                setCargando(false);
             }
         };
 
-        // Scroll to top when page changes
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        fetchGames();
-    }, [query, page]);
+        obtenerJuegos();
+    }, [busqueda, pagina]);
 
     return (
         <>
@@ -45,33 +43,32 @@ const Games = () => {
             <main className="pt-24 pb-12 min-h-screen container mx-auto px-4">
                 <div className="mb-8">
                     <h1 className="text-4xl font-bold text-white mb-2">
-                        {query ? `Busqueda: "${query}"` : 'Explorar Juegos'}
+                        {busqueda ? `Búsqueda: "${busqueda}"` : 'Explorar Juegos'}
                     </h1>
                     <p className="text-gray-400">
-                        {query ? `Mostrando resultados para tu búsqueda` : 'Los juegos más populares y mejor valorados actualmente'}
+                        {busqueda ? `Mostrando resultados para tu búsqueda` : 'Los juegos más populares y mejor valorados actualmente'}
                     </p>
                 </div>
 
-                {loading ? (
+                {cargando ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {[...Array(8)].map((_, i) => (
                             <div key={i} className="h-[400px] rounded-2xl bg-white/5 animate-pulse"></div>
                         ))}
                     </div>
-                ) : games.length > 0 ? (
+                ) : juegos.length > 0 ? (
                     <>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
-                            {games.map(game => (
-                                <GameCard key={game.id} game={game} />
+                            {juegos.map(juego => (
+                                <TarjetaJuego key={juego.id} game={juego} />
                             ))}
                         </div>
 
-                        {/* Pagination Controls */}
                         <div className="flex justify-center items-center gap-4">
                             <button
-                                onClick={() => setPage(prev => Math.max(prev - 1, 1))}
-                                disabled={page === 1}
-                                className={`px-6 py-2 rounded-full font-bold transition-all ${page === 1
+                                onClick={() => setPagina(prev => Math.max(prev - 1, 1))}
+                                disabled={pagina === 1}
+                                className={`px-6 py-2 rounded-full font-bold transition-all ${pagina === 1
                                         ? 'bg-white/5 text-gray-500 cursor-not-allowed'
                                         : 'bg-white/10 text-white hover:bg-white/20 hover:scale-105'
                                     }`}
@@ -79,10 +76,10 @@ const Games = () => {
                                 ← Anterior
                             </button>
 
-                            <span className="text-gray-400 font-medium">Página {page}</span>
+                            <span className="text-gray-400 font-medium">Página {pagina}</span>
 
                             <button
-                                onClick={() => setPage(prev => prev + 1)}
+                                onClick={() => setPagina(prev => prev + 1)}
                                 className="px-6 py-2 rounded-full font-bold bg-white/10 text-white hover:bg-white/20 hover:scale-105 transition-all"
                             >
                                 Siguiente →
@@ -101,3 +98,5 @@ const Games = () => {
 };
 
 export default Games;
+
+

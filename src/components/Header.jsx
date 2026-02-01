@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 const Header = () => {
-    const [search, setSearch] = useState('');
+    const [busqueda, setBusqueda] = useState('');
     const navigate = useNavigate();
 
-    const handleSearch = (e) => {
+    const realizarBusqueda = (e) => {
         e.preventDefault();
-        if (search.trim()) {
-            navigate(`/games?search=${search}`);
+        if (busqueda.trim()) {
+            navigate(`/games?search=${busqueda}`);
         }
     };
 
@@ -25,14 +25,14 @@ const Header = () => {
                     <Link to="/login" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Login</Link>
                 </nav>
 
-                <form onSubmit={handleSearch} className="md:w-64">
+                <form onSubmit={realizarBusqueda} className="md:w-64">
                     <div className="relative">
                         <input
                             type="text"
                             placeholder="Buscar juegos..."
                             className="w-full bg-white/5 border border-white/10 rounded-full py-2 px-4 pl-10 text-sm focus:outline-none focus:bg-white/10 focus:ring-1 focus:ring-purple-500 transition-all text-white placeholder-gray-500"
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            value={busqueda}
+                            onChange={(e) => setBusqueda(e.target.value)}
                         />
                         <svg className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />

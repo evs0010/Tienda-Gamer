@@ -1,7 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-const GameCard = ({ game }) => {
+const TarjetaJuego = ({ game }) => {
+    const obtenerColorPuntuacion = () => {
+        if (game.metacritic >= 80) return 'bg-green-500/20 text-green-400 border border-green-500/30';
+        if (game.metacritic >= 60) return 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30';
+        return 'bg-gray-700 text-gray-400';
+    };
+
     return (
         <Link to={`/game/${game.id}`} className="block group">
             <div className="card-glass relative overflow-hidden h-[400px] flex flex-col">
@@ -22,10 +28,7 @@ const GameCard = ({ game }) => {
                                     </span>
                                 ))}
                             </div>
-                            <span className={`text-xs font-bold px-2 py-1 rounded ${game.metacritic >= 80 ? 'bg-green-500/20 text-green-400 border border-green-500/30' :
-                                    game.metacritic >= 60 ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30' :
-                                        'bg-gray-700 text-gray-400'
-                                }`}>
+                            <span className={`text-xs font-bold px-2 py-1 rounded ${obtenerColorPuntuacion()}`}>
                                 {game.metacritic || 'N/A'}
                             </span>
                         </div>
@@ -44,4 +47,4 @@ const GameCard = ({ game }) => {
     );
 };
 
-export default GameCard;
+export default TarjetaJuego;

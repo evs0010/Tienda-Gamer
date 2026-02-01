@@ -3,13 +3,12 @@ import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
     const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const [contrasena, setContrasena] = useState('');
     const navigate = useNavigate();
 
-    const handleLogin = (e) => {
+    const manejarLogin = (e) => {
         e.preventDefault();
-        // Simulación de login - aceptar cualquier cosa por ahora
-        if (email && password) {
+        if (email && contrasena) {
             localStorage.setItem('isAuthenticated', 'true');
             navigate('/home');
         }
@@ -23,7 +22,7 @@ const Login = () => {
                 <h2 className="text-4xl font-bold text-center mb-2 text-white tracking-tight">Bienvenido</h2>
                 <p className="text-center text-gray-400 mb-8">Explora el universo de los videojuegos</p>
 
-                <form onSubmit={handleLogin} className="space-y-6">
+                <form onSubmit={manejarLogin} className="space-y-6">
                     <div className="space-y-2">
                         <label className="text-sm font-medium text-gray-300 ml-1">Correo Electrónico</label>
                         <input
@@ -40,8 +39,8 @@ const Login = () => {
                         <label className="text-sm font-medium text-gray-300 ml-1">Contraseña</label>
                         <input
                             type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            value={contrasena}
+                            onChange={(e) => setContrasena(e.target.value)}
                             placeholder="••••••••"
                             className="w-full input-glass"
                             required
